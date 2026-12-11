@@ -25,7 +25,7 @@ if (! \defined('IN_MYBB')) {
 \define('TEDEM_RELATOR_AUTHOR', 'tedem');
 \define('TEDEM_RELATOR_ID', 'relator');
 \define('TEDEM_RELATOR_NAME', 'Relator');
-\define('TEDEM_RELATOR_VERSION', '2.0.0');
+\define('TEDEM_RELATOR_VERSION', '3.0.0');
 \define('TEDEM_RELATOR_SEP', DIRECTORY_SEPARATOR);
 \define('TEDEM_RELATOR_DIR', __DIR__ . TEDEM_RELATOR_SEP . TEDEM_RELATOR_ID);
 \define('TEDEM_RELATOR_PHP_MIN_VERSION', '8.2');
