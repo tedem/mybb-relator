@@ -1,40 +1,55 @@
-<p align="center">
-    <a href="https://github.com/tedem/mybb-relator">
-        <img src="https://i.imgur.com/P0MQBi7.png"
-            width="200" height="200" alt="Relator for MyBB">
-    </a>
-</p>
-
 # Relator for MyBB
 
-Another nofollow plugin. By adding `rel="nofollow ugc noopener external"` tag to your outbound links, it informs the bots about the quality of your link and ensures that you don't give backlinks to third-party sites.
+![Relator for MyBB: outbound links in forum posts get rel="nofollow ugc noopener external", links to the forum stay unchanged](.github/assets/banner.jpg)
+
+Another nofollow plugin. It adds `rel="nofollow ugc noopener external"` to outbound links in posts, signatures, private messages, announcements and the portal, so bots know the links are user-generated and your forum does not give backlinks to third-party sites.
+
+## Details
+
+- **Version:** 3.0.0
+- **MyBB Version:** 1.8 and 1.9
+- **PHP Version:** 8.2 or newer, with the `dom` extension
+- **Languages:** English and Turkish.
+
+## Features
+
+- Works on every parsed message (`parse_message_end`), not only on posts.
+- Only real outbound links are changed: relative links, anchors, `mailto:` and links to your forum's domain and its subdomains are left alone.
+- Keeps the `rel` values a link already has and adds the missing ones.
+- Settings in ACP -> Configuration -> Settings -> Relator: switch it on and off, choose the `rel` values, list trusted domains, open outbound links in a new tab.
+- Messages without links skip the HTML parser, and untouched messages are returned byte for byte.
 
 ## Compatibility
 
-Please refer to the table below for compatibility information:
+| Plugin Version  | Supported MyBB Versions | PHP Version Required |
+|-----------------|-------------------------|----------------------|
+| 1.0.1           | 1.8.x                   | >= 7.4               |
+| 2.0.0           | 1.8.x and 1.9.x         | >= 8.2               |
+| 3.0.0 and later | 1.8.x and 1.9.x         | >= 8.2               |
 
-| Plugin Version  | Supported MyBB Versions | PHP Version Required         |
-|-----------------|-------------------------|------------------------------|
-| 1.0.1           | 1.8.x.                  | >= 7.4                       |
-| 2.0.0 and later | 1.8.x and 1.9.x         | >= 8.2                       |
+## Installation
 
-## Install
+In short: upload the contents of `upload/` to the forum root, then install and activate Relator in ACP -> Configuration -> Plugins.
 
-1. Download the plugin from [Github](https://github.com/tedem/mybb-relator/releases).
-2. Upload the files in the "Upload" folder to the root directory of your forum with SCP (`scp` command.) or FTP (FileZilla, CuteFTP, etc.).
-3. Install and activate the plugin named Relator from the Admin CP → Configuration → (From left.) Plugins page.
+The full guide, with updating and uninstalling, is in `docs/` in English (`en.txt`) and Turkish (`tr.txt`).
 
-## Uninstall
+## Development
 
-1. Uninstall the plugin named Relator from the Admin CP → Configuration → (From left.) Plugins page.
+```bash
+composer install
+composer check   # rector and php-cs-fixer, dry run
+composer lint    # fix the code style
+```
 
-## Update
+The plugin's code lives in `upload/inc/plugins/relator/`:
 
-1. First, perform the "Uninstall" section, then perform the "Install" (with new files) section.
-
-## Contributing Guidelines
-
-Please review our [contributing guidelines](https://github.com/tedem/tedem/blob/main/docs/CONTRIBUTING.md) to learn about our submission process, coding standards, and more.
+```
+relator.php                  entry point: plugin info, requirements, install hooks
+relator/bootstrap.php        autoloader for the tedem\Relator namespace
+relator/config/hooks.php     the MyBB hooks the plugin listens to
+relator/config/settings.php  the settings, read while installing or activating
+relator/src/                 classes (Hook, Installer, Support)
+```
 
 ## Versioning
 

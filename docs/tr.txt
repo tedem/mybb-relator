@@ -1,0 +1,64 @@
+MYBB İÇİN RELATOR
+=================
+
+Relator, mesajlardaki, imzalardaki, özel mesajlardaki, duyurulardaki ve
+portaldaki dış bağlantılara rel="nofollow ugc noopener external" ekler;
+böylece forumunuz üçüncü taraf sitelere sıralama değeri aktarmaz.
+
+  1. Gereksinimler
+  2. Kurulum
+  3. Güncelleme
+  4. Kaldırma
+  5. Ayarlar
+
+
+1. GEREKSİNİMLER
+----------------
+
+- MyBB 1.8 veya 1.9
+- PHP 8.2 veya daha yeni, "dom" eklentisiyle
+
+
+2. KURULUM
+----------
+
+1. "upload" klasörünün içindeki her şeyi, klasör yapısını koruyarak
+   MyBB'nin kurulu olduğu klasöre (index.php ve global.php'nin olduğu
+   klasör) yükleyin.
+
+2. Yönetim panelinde Yapılandırma -> Eklentiler sayfasına gidin ve
+   Relator'ın yanındaki "Kur ve Etkinleştir" bağlantısına tıklayın.
+
+
+3. GÜNCELLEME
+-------------
+
+1. Yeni dosyaları eskilerinin üzerine yükleyin.
+
+2. Yapılandırma -> Eklentiler sayfasında Relator'ı devre dışı bırakıp
+   yeniden etkinleştirin. Bu, yeni ayarları ekler ve seçtiğiniz değerleri
+   korur.
+
+
+4. KALDIRMA
+-----------
+
+1. Yapılandırma -> Eklentiler sayfasında Relator'ın yanındaki "Kaldır"
+   bağlantısına tıklayın.
+
+2. inc/plugins/relator.php dosyasını, inc/plugins/relator klasörünü ve
+   inc/languages/*/admin/relator.lang.php dosyalarını silin.
+
+
+5. AYARLAR
+----------
+
+Yapılandırma -> Ayarlar -> Relator:
+
+- Etkin: eklentiyi açar ve kapatır.
+- Rel değerleri: dış bağlantılara eklenen değerler. Bağlantıda zaten olan
+  değerler korunur.
+- Güvenilir alan adları: her satıra bir alan adı. Bu alan adlarına ve alt
+  alan adlarına giden bağlantılar değiştirilmez. Forumunuzun kendi alan
+  adı her zaman güvenilirdir.
+- Yeni sekmede aç: dış bağlantılara target="_blank" ekler.
