@@ -1,18 +1,21 @@
 <?php
 
-// .php-cs-fixer.php for MyBB
-
 declare(strict_types=1);
 
 use PhpCsFixer\Config;
 use PhpCsFixer\Finder;
+use PhpCsFixer\Runner\Parallel\ParallelConfigFactory;
 
+// The plugin supports PHP 8.2 and newer, so no rule may use newer syntax.
 $rules = [
     '@Symfony' => true,
+    '@PHP8x2Migration' => true,
+    '@PHP8x2Migration:risky' => true,
     // Alias - https://cs.symfony.com/doc/rules/index.html#alias
     'array_push' => true,
     'ereg_to_preg' => true,
-    'mb_str_functions' => true,
+    // Off: when PHP CS Fixer runs on PHP 8.3+ it adds functions (`mb_trim()`, `mb_str_pad()`) that PHP 8.2 lacks.
+    'mb_str_functions' => false,
     'no_alias_functions' => ['sets' => ['@all']],
     'random_api_migration' => true,
     'set_type_to_cast' => true,
@@ -29,7 +32,7 @@ $rules = [
     'ordered_traits' => true,
     'ordered_types' => [
         'null_adjustment' => 'always_last',
-        'sort_algorithm' => 'alpha'
+        'sort_algorithm' => 'alpha',
     ],
     'protected_to_private' => true,
     'self_accessor' => true,
@@ -50,7 +53,7 @@ $rules = [
     'method_argument_space' => [
         'after_heredoc' => false,
         'attribute_placement' => 'ignore',
-        'on_multiline' => 'ensure_fully_multiline'
+        'on_multiline' => 'ensure_fully_multiline',
     ],
     'native_function_invocation' => true,
     'no_unreachable_default_argument_value' => true,
@@ -69,11 +72,6 @@ $rules = [
     'list_syntax' => true,
     // Operator - https://cs.symfony.com/doc/rules/index.html#operator
     'assign_null_coalescing_to_coalesce_equal' => true,
-    'binary_operator_spaces' => [
-        'operators' => [
-            '=>' => 'align',
-        ],
-    ],
     'concat_space' => ['spacing' => 'one'],
     'increment_style' => ['style' => 'post'],
     'logical_operators' => true,
@@ -89,7 +87,7 @@ $rules = [
         'allow_hidden_params' => true,
         'allow_mixed' => true,
         'allow_unused_params' => true,
-        'remove_inheritdoc' => true
+        'remove_inheritdoc' => true,
     ],
     'phpdoc_add_missing_param_annotation' => true,
     'phpdoc_annotation_without_dot' => false,
@@ -97,7 +95,7 @@ $rules = [
     'phpdoc_summary' => false,
     'phpdoc_types_order' => [
         'null_adjustment' => 'always_last',
-        'sort_algorithm' => 'alpha'
+        'sort_algorithm' => 'alpha',
     ],
     // Return Notation - https://cs.symfony.com/doc/rules/index.html#return-notation
     'no_useless_return' => true,
@@ -113,11 +111,14 @@ $rules = [
 ];
 
 $finder = Finder::create()
-    ->in(__DIR__)
-    ->name('*.php')
-    ->ignoreDotFiles(true);
+    ->in([__DIR__ . '/upload/inc'])
+    ->append([
+        __DIR__ . '/.php-cs-fixer.php',
+        __DIR__ . '/rector.php',
+    ]);
 
-return (new Config)
+return (new Config())
+    ->setParallelConfig(ParallelConfigFactory::detect())
     ->setFinder($finder)
     ->setRules($rules)
     ->setRiskyAllowed(true)

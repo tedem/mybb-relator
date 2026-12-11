@@ -1,13 +1,45 @@
 {
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "tedem/mybb-relator",
+    "type": "project",
+    "license": "MIT",
+    "description": "Adds rel=\"nofollow ugc noopener external\" to outbound links in MyBB.",
+    "keywords": [
+        "mybb",
+        "plugin",
+        "mybb-plugin",
+        "nofollow",
+        "seo",
+        "mybb-relator"
+    ],
     "require": {
-        "php": ">=8.2"
-    },
-    "scripts": {
-        "fixer": "php-cs-fixer fix --verbose --allow-risky=yes",
-        "rector": "rector"
+        "php": "^8.2"
     },
     "require-dev": {
-        "rector/rector": "^2.0",
-        "friendsofphp/php-cs-fixer": "^3.92"
-    }
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "rector/rector": "^2.9"
+    },
+    "scripts": {
+        "lint": [
+            "php-cs-fixer fix"
+        ],
+        "lint:check": [
+            "php-cs-fixer fix --dry-run --diff"
+        ],
+        "rector": [
+            "rector process"
+        ],
+        "rector:check": [
+            "rector process --dry-run"
+        ],
+        "check": [
+            "@rector:check",
+            "@lint:check"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }

@@ -1,0 +1,61 @@
+RELATOR FOR MYBB
+================
+
+Relator adds rel="nofollow ugc noopener external" to outbound links in
+posts, signatures, private messages, announcements and the portal, so your
+forum does not pass ranking to third-party sites.
+
+  1. Requirements
+  2. Installing
+  3. Updating
+  4. Uninstalling
+  5. Settings
+
+
+1. REQUIREMENTS
+---------------
+
+- MyBB 1.8 or 1.9
+- PHP 8.2 or newer, with the "dom" extension
+
+
+2. INSTALLING
+-------------
+
+1. Upload everything inside the "upload" folder to the folder where MyBB
+   is installed (the one with index.php and global.php), keeping the
+   folder structure.
+
+2. In the Admin CP, go to Configuration -> Plugins and click "Install &
+   Activate" next to Relator.
+
+
+3. UPDATING
+-----------
+
+1. Upload the new files over the old ones.
+
+2. In Configuration -> Plugins, deactivate Relator and activate it again.
+   This adds new settings and keeps the values you chose.
+
+
+4. UNINSTALLING
+---------------
+
+1. In Configuration -> Plugins, click "Uninstall" next to Relator.
+
+2. Delete inc/plugins/relator.php, the inc/plugins/relator folder and
+   inc/languages/*/admin/relator.lang.php.
+
+
+5. SETTINGS
+-----------
+
+Configuration -> Settings -> Relator:
+
+- Enabled: switches the plugin on and off.
+- Rel attributes: the values added to outbound links. Values a link
+  already has are kept.
+- Trusted domains: one domain per line. Links to these domains and their
+  subdomains are left unchanged. Your forum's own domain is always trusted.
+- Open in a new tab: adds target="_blank" to outbound links.

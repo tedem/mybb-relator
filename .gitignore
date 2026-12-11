@@ -1,10 +1,14 @@
-# System files
-.DS_Store
-
-# Editor directories
-/.vscode
-
-# Dependency directories and files
 /vendor
-composer.lock
 .php-cs-fixer.cache
+.DS_Store
+Thumbs.db
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+/.claude
+/.mcp.json
+/AGENTS.md
+/CLAUDE.md
+/dist
