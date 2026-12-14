@@ -1,0 +1,3 @@
+# Checks that must pass before code leaves this machine: Rector and PHP CS Fixer in dry-run mode.
+# Skip once with `git push --no-verify`.
+composer check

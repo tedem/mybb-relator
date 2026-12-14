@@ -1,0 +1,36 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "name": "mybb-relator",
+  "version": "3.0.0",
+  "description": "Adds rel=\"nofollow ugc noopener external\" to outbound links in MyBB.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@tedem/commitlint-plugin-copyedit": "^0.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/tedem/mybb-relator.git"
+  },
+  "keywords": [
+    "mybb",
+    "plugin",
+    "mybb-plugin",
+    "nofollow",
+    "seo",
+    "mybb-relator"
+  ],
+  "author": "tedem",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tedem/mybb-relator/issues"
+  },
+  "homepage": "https://github.com/tedem/mybb-relator#readme"
+}
