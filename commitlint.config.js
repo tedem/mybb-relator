@@ -18,9 +18,8 @@ export default {
         server: [],
       },
     ],
-    // A breaking change is marked only by its `BREAKING CHANGE:` footer, never by `!` after the type.
+    // A breaking change is marked by `!` after the type, a `BREAKING CHANGE:` footer, or both.
     'breaking-change-both': [0],
-    'subject-exclamation-mark': [2, 'never'],
     'names-spelled-by-makers': [
       2,
       'always',

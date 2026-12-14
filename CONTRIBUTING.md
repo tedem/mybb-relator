@@ -9,7 +9,6 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/). `co
 - **Names keep their spelling,** from the plugin's list and the project's own names in `commitlint.config.js`.
 - **Code is in backticks:** file names, commands, calls, static members, variables and flags.
 - **No commit hashes or "sync with", "upstream", "cherry-pick".**
-- **A breaking change has no `!`:** only the `BREAKING CHANGE:` footer says so.
 - **No articles** and **American English**, as below.
 
 Some rules stay with whoever writes the message: which of `feat`, `fix`, `refactor` and `perf` fits, whether `style` is formatting only, whether code the plugin does not spot (hooks, classes, settings, values) is in backticks, whether a body says something the diff cannot, and whether the rest of the subject reads well.
@@ -54,7 +53,7 @@ Optional-Footer: value
   - error messages copied from a log or the terminal
 - **Not in backticks:** names of products, services and companies (MyBB, PHP, Composer, and npm as a tool, but `npm install` as a command), version numbers (v3) and URLs.
 - **No scope:** `feat: …`, never `feat(parser): …`; the type and subject say enough for a project this size.
-- **Breaking changes:** a `BREAKING CHANGE:` footer, never `!` after the type (`feat: …`, not `feat!: …`).
+- **Breaking changes:** `!` after the type (`feat!: …`), a `BREAKING CHANGE:` footer, or both.
 
 ### Body and footer
 
@@ -62,7 +61,7 @@ Only when they add something the header and the diff cannot say; never to repeat
 
 - **Body**, after a blank line, when the reason is not obvious: why this way and not another, a trade-off, a step someone has to take after pulling (run a command), or a side effect worth knowing. Plain prose, wrapped at 72 characters.
 - **Footer**, after a blank line, as `Token: value` lines (`BREAKING CHANGE` keeps its space):
-  - `BREAKING CHANGE: …` says what breaks and what a board has to do.
+  - `BREAKING CHANGE: …` says what breaks and how to move on.
   - `Refs: #12`, `Closes: #12` link an issue.
   - `Co-authored-by: Name <email>` credits someone who wrote part of the change.
 
@@ -106,7 +105,7 @@ The type follows what the change does, not which file it touches. Ask, in this o
 - updating the settings of a tool that only checks the code (`rector.php`, `.php-cs-fixer.php`, `commitlint.config.js`, `.editorconfig`): `chore`
 - `.gitignore`, editor settings and local scripts used only while working on the project: `chore`
 
-Removing something boards still use (a setting, a feature, a language string their translations rely on) changes behavior: that is `feat`, with a `BREAKING CHANGE` footer when a board has to act on it.
+Removing something boards still use (a setting, a feature, a language string their translations rely on) changes behavior: that is `feat`, marked as a breaking change when a board has to act on it.
 
 #### Settings and language files
 
@@ -114,7 +113,7 @@ Removing something boards still use (a setting, a feature, a language string the
 
 - a new setting, or a deliberate change to a default or its wording: `feat`
 - a default or a phrase that was wrong: `fix`
-- a renamed setting: `feat` with a `BREAKING CHANGE` footer, since a board has to deactivate and activate the plugin to get it
+- a renamed setting: `feat` marked as a breaking change, since a board has to deactivate and activate the plugin to get it
 
 #### One commit, one change
 
@@ -230,7 +229,7 @@ The message names the kinds of change in the release, always in this order:
 | Changes  | `perf`, `refactor` | changes        |
 | Fixes    | `fix`              | fixes          |
 
-A breaking change is not named: the version says there is one, and `CHANGELOG.md` says what breaks. It counts as the kind of its commit (a `feat` with a `BREAKING CHANGE` footer as a feature).
+A breaking change is not named: the version says there is one, and `CHANGELOG.md` says what breaks. It counts as the kind of its commit (`feat!` as a feature).
 
 `docs`, `test`, `style`, `build`, `ci` and `chore` commits do not count: they leave the plugin as it works.
 
