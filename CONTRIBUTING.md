@@ -249,3 +249,11 @@ The download for the GitHub release is made from the tag, so it holds only what 
 ```bash
 git archive --format=zip --prefix=relator-3.1.0/ -o dist/relator-3.1.0.zip v3.1.0
 ```
+
+### GitHub release
+
+The release is named after its tag (`v3.1.0`), with nothing before or after it. Its notes are the version's section of `CHANGELOG.md` without the heading, followed by an "Installation" section, and the zip above is its only download:
+
+```bash
+gh release create v3.1.0 --verify-tag --title "v3.1.0" --notes-file dist/release-notes-3.1.0.md dist/relator-3.1.0.zip
+```
