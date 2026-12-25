@@ -1,6 +1,6 @@
 # Relator for MyBB
 
-![Relator for MyBB: outbound links in forum posts get rel="nofollow ugc noopener external", links to the forum stay unchanged](.github/assets/banner.jpg)
+![Relator. Marks the outbound links of your MyBB forum. A chain of two links on a teal disc, one white and one faded, with the label rel="nofollow".](.github/assets/social-preview.png)
 
 Another nofollow plugin. It adds `rel="nofollow ugc noopener external"` to outbound links in posts, signatures, private messages, announcements and the portal, so bots know the links are user-generated and your forum does not give backlinks to third-party sites.
 
