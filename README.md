@@ -37,19 +37,11 @@ The full guide, with updating and uninstalling, is in `docs/` in English (`en.tx
 
 ```bash
 composer install
-composer check   # rector and php-cs-fixer, dry run
-composer lint    # fix the code style
+npm install
+npm run prepare  # installs the Git hooks
 ```
 
-The plugin's code lives in `upload/inc/plugins/relator/`:
-
-```
-relator.php                  entry point: plugin info, requirements, install hooks
-relator/bootstrap.php        autoloader for the tedem\Relator namespace
-relator/config/hooks.php     the MyBB hooks the plugin listens to
-relator/config/settings.php  the settings, read while installing or activating
-relator/src/                 classes (Hook, Installer, Support)
-```
+The Git hooks, the PHP tools, commit messages, and the release steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Versioning
 
