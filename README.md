@@ -6,7 +6,7 @@ Another nofollow plugin. It adds `rel="nofollow ugc noopener external"` to outbo
 
 ## Details
 
-- **Version:** 3.0.0
+- **Version:** 3.0.1
 - **MyBB version:** 1.8 and 1.9
 - **PHP version:** 8.2 or newer, with the `dom` extension
 - **Languages:** English and Turkish
