@@ -15,7 +15,7 @@ use function is_array;
 final class PluginState
 {
     /**
-     * Relator's entry, or null when the plugin is not installed.
+     * Relator's entry, or null when the plugin isn't installed.
      *
      * @return array<string, mixed>|null
      */

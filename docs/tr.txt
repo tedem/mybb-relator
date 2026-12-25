@@ -55,10 +55,10 @@ böylece forumunuz üçüncü taraf sitelere sıralama değeri aktarmaz.
 
 Yapılandırma -> Ayarlar -> Relator:
 
-- Etkin: eklentiyi açar ve kapatır.
+- Etkin: Eklentiyi açar ve kapatır.
 - Rel değerleri: dış bağlantılara eklenen değerler. Bağlantıda zaten olan
   değerler korunur.
 - Güvenilir alan adları: her satıra bir alan adı. Bu alan adlarına ve alt
   alan adlarına giden bağlantılar değiştirilmez. Forumunuzun kendi alan
   adı her zaman güvenilirdir.
-- Yeni sekmede aç: dış bağlantılara target="_blank" ekler.
+- Yeni sekmede aç: Dış bağlantılara target="_blank" ekler.

@@ -16,7 +16,7 @@ final class SettingsInstaller
      * Create or update the setting group and its settings.
      *
      * Settings that already exist keep their value; only their title,
-     * description, type and order are refreshed. Safe to run again on upgrade.
+     * description, type, and order are refreshed. Safe to run again on upgrade.
      */
     public static function sync(): void
     {

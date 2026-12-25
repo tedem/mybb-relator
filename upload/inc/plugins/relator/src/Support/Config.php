@@ -15,7 +15,7 @@ final class Config
 {
     /**
      * The values used until the settings exist, for boards that uploaded the
-     * new files but have not activated the plugin again yet.
+     * new files but haven't activated the plugin again yet.
      */
     private const DEFAULTS = [
         'status' => '1',

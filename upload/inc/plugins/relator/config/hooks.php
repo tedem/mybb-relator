@@ -15,5 +15,5 @@ if (\defined('IN_ADMINCP')) {
 }
 
 // Every parsed message: posts, previews, signatures, private messages,
-// announcements, the portal and syndication.
+// announcements, the portal, and syndication.
 $plugins->add_hook('parse_message_end', [OutboundLinks::class, 'rewrite']);

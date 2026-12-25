@@ -2,8 +2,8 @@ RELATOR FOR MYBB
 ================
 
 Relator adds rel="nofollow ugc noopener external" to outbound links in
-posts, signatures, private messages, announcements and the portal, so your
-forum does not pass ranking to third-party sites.
+posts, signatures, private messages, announcements, and the portal, so your
+forum doesn't pass ranking to third-party sites.
 
   1. Requirements
   2. Installing
@@ -44,7 +44,7 @@ forum does not pass ranking to third-party sites.
 
 1. In Configuration -> Plugins, click "Uninstall" next to Relator.
 
-2. Delete inc/plugins/relator.php, the inc/plugins/relator folder and
+2. Delete inc/plugins/relator.php, the inc/plugins/relator folder, and
    inc/languages/*/admin/relator.lang.php.
 
 

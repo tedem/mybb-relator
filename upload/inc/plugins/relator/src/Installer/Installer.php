@@ -7,7 +7,7 @@ namespace tedem\Relator\Installer;
 use tedem\Relator\Support\PluginState;
 
 /**
- * Install, uninstall and activate, called from relator.php.
+ * Install, uninstall, and activate, called from relator.php.
  */
 final class Installer
 {

@@ -6,10 +6,10 @@ declare(strict_types=1);
  * Relator for MyBB.
  *
  * Adds `rel="nofollow ugc noopener external"` to outbound links in parsed
- * messages, so the forum does not pass ranking to third-party sites.
+ * messages, so the forum doesn't pass ranking to third-party sites.
  *
  * This file must stay parseable on old PHP versions, so that an unsupported
- * server shows a message in the Admin CP instead of a parse error: keep the
+ * server shows a message in the Admin CP instead of a parse error: Keep the
  * PHP 8 syntax in the classes it loads.
  *
  * @author Medet "tedem" Erdal
@@ -31,13 +31,13 @@ if (! \defined('IN_MYBB')) {
 \define('TEDEM_RELATOR_PHP_MIN_VERSION', '8.2');
 
 // The plugin is only loaded when the server can run it. A failed check never
-// stops the forum: links stay as they are and the Admin CP says why.
+// stops the forum: Links stay as they are, and the Admin CP says why.
 if (relator_requirements_error() === null) {
     require_once TEDEM_RELATOR_DIR . TEDEM_RELATOR_SEP . 'bootstrap.php';
 }
 
 /**
- * Why the plugin cannot run on this server, or null when it can.
+ * Why the plugin can't run on this server, or null when it can.
  */
 function relator_requirements_error(): ?string
 {
@@ -107,7 +107,7 @@ function relator_info(): array
 }
 
 /**
- * Stop an install or activation that cannot work, with the reason.
+ * Stop an install or activation that can't work, with the reason.
  */
 function relator_require_support(): void
 {

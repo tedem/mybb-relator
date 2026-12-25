@@ -33,7 +33,7 @@ final readonly class LinkRewriter
 
     /**
      * @param list<string> $rel          the rel tokens to add, such as "nofollow"
-     * @param list<string> $trustedHosts hosts whose links are not outbound
+     * @param list<string> $trustedHosts hosts whose links aren't outbound
      */
     public function __construct(
         private array $rel,
@@ -55,7 +55,7 @@ final readonly class LinkRewriter
 
     public function rewrite(string $html): string
     {
-        // Most messages have no links: skip the parser for them.
+        // Most messages have no links: Skip the parser for them.
         if (($this->rel === [] && ! $this->newTab) || stripos($html, '<a') === false) {
             return $html;
         }

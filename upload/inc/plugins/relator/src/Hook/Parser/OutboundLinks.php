@@ -29,7 +29,7 @@ final class OutboundLinks
     }
 
     /**
-     * One rewriter per request: the settings do not change while a page is built.
+     * One rewriter per request: The settings don't change while a page is built.
      */
     private static function rewriter(): LinkRewriter
     {
