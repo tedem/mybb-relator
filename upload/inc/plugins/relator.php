@@ -19,7 +19,7 @@ declare(strict_types=1);
  */
 
 if (! \defined('IN_MYBB')) {
-    exit('(-_*) This file cannot be accessed directly.');
+    exit('(-_*) This file can\'t be accessed directly.');
 }
 
 \define('TEDEM_RELATOR_AUTHOR', 'tedem');
